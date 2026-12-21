@@ -1,0 +1,11 @@
+build*/
+out/
+/*.exe
+/sfml-*-3.dll
+.DS_Store
+.vscode/
+*.pdb
+*.ilk
+*.lib
+*.obj
+*.exp
