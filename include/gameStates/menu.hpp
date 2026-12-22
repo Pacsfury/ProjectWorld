@@ -1,12 +1,13 @@
 #pragma once
 #include <SFML/Graphics.hpp>
+#include <memory>
 
 #include "../gamectx.hpp"
 #include "play.hpp"
 
 class MenuState : public GameState {
 private:
-    sf::RectangleShape startButton{{200.f, 80.f}};
+    std::unique_ptr<sf::Sprite> startButton;
 
 public:
     explicit MenuState(GameContext& ctx);

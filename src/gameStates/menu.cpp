@@ -3,15 +3,20 @@
 #include "../../include/gameStates/menu.hpp"
 #include "../../include/gameStates/play.hpp"
 #include "../../include/gamectx.hpp"
+#include "../../include/resources.hpp"
 
-MenuState::MenuState(GameContext& ctx) : GameState(ctx) {
-    startButton.setFillColor(sf::Color::Blue);
-    startButton.setPosition({300.f, 260.f});
+MenuState::MenuState(GameContext& ctx) : GameState(ctx) {}
+
+void MenuState::onEnter() {
+    startButton = std::make_unique<sf::Sprite>(
+        context.resourceManager.getTexture("assets/img/play.png"));
+    (*startButton).setScale({0.7, 0.7});
+    (*startButton).setPosition({900.f, 550.f});
 }
 
-void MenuState::onEnter() {}
-
-void MenuState::onExit() {}
+void MenuState::onExit() {
+    startButton.reset();
+}
 
 void MenuState::handleInput(const sf::Event& event) {
     if (const auto* keyPressed = event.getIf<sf::Event::KeyPressed>()) {
@@ -23,4 +28,9 @@ void MenuState::handleInput(const sf::Event& event) {
 
 void MenuState::update(float dt) {}
 
-void MenuState::render() { context.window.draw(startButton); }
+void MenuState::render() {
+    this->context.window.clear(sf::Color::White);
+    if (startButton) {
+        context.window.draw(*startButton);
+    }
+}
