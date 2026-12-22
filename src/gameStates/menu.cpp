@@ -19,8 +19,10 @@ void MenuState::onExit() {
 }
 
 void MenuState::handleInput(const sf::Event& event) {
-    if (const auto* keyPressed = event.getIf<sf::Event::KeyPressed>()) {
-        if (keyPressed->code == sf::Keyboard::Key::Enter) {
+    if (const auto* mouseClick = event.getIf<sf::Event::MouseButtonPressed>()) { 
+        sf::Vector2f mousePos = context.window.mapPixelToCoords(mouseClick->position);
+
+        if ((*startButton).getGlobalBounds().contains(mousePos)) {
             context.stateMachine.AddState(std::make_unique<PlayState>(context), true);
         }
     }
