@@ -1,7 +1,7 @@
 #pragma once
-#include <vector>
-#include <memory>
 #include <SFML/Window/Event.hpp>
+#include <memory>
+#include <vector>
 
 struct GameContext;
 
@@ -13,8 +13,8 @@ public:
     GameState(GameContext& ctx) : context(ctx) {}
     virtual ~GameState() = default;
 
-    void onEnter() {}
-    void onExit() {}
+    virtual void onEnter() = 0;
+    virtual void onExit() = 0;
 
     virtual void handleInput(const sf::Event& event) = 0;
     virtual void update(float dt) = 0;

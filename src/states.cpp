@@ -1,4 +1,5 @@
 #include <memory>
+
 #include "../include/states.hpp"
 
 void StateMachine::AddState(std::unique_ptr<GameState> state, bool replacing) {
@@ -7,9 +8,7 @@ void StateMachine::AddState(std::unique_ptr<GameState> state, bool replacing) {
     newState = std::move(state);
 }
 
-void StateMachine::RemoveState() {
-    isRemoving = true;
-}
+void StateMachine::RemoveState() { isRemoving = true; }
 
 // We need to call this ONCE at the start of every frame
 void StateMachine::ProcessStateChanges() {
@@ -30,6 +29,4 @@ void StateMachine::ProcessStateChanges() {
     }
 }
 
-GameState* StateMachine::GetActiveState() {
-    return states.empty() ? nullptr : states.back().get();
-}
+GameState* StateMachine::GetActiveState() { return states.empty() ? nullptr : states.back().get(); }

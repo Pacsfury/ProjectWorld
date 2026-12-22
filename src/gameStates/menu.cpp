@@ -1,12 +1,17 @@
 #include <SFML/Graphics.hpp>
-#include "../../include/gamectx.hpp"
+
 #include "../../include/gameStates/menu.hpp"
 #include "../../include/gameStates/play.hpp"
+#include "../../include/gamectx.hpp"
 
 MenuState::MenuState(GameContext& ctx) : GameState(ctx) {
     startButton.setFillColor(sf::Color::Blue);
     startButton.setPosition({300.f, 260.f});
 }
+
+void MenuState::onEnter() {}
+
+void MenuState::onExit() {}
 
 void MenuState::handleInput(const sf::Event& event) {
     if (const auto* keyPressed = event.getIf<sf::Event::KeyPressed>()) {
@@ -18,6 +23,4 @@ void MenuState::handleInput(const sf::Event& event) {
 
 void MenuState::update(float dt) {}
 
-void MenuState::render() {
-    context.window.draw(startButton);
-}
+void MenuState::render() { context.window.draw(startButton); }

@@ -1,9 +1,10 @@
 #include <SFML/Graphics.hpp>
 #include <optional>
-#include "../include/states.hpp"
+
+#include "../include/gameStates/menu.hpp"
 #include "../include/gamectx.hpp"
 #include "../include/resources.hpp"
-#include "../include/gameStates/menu.hpp"
+#include "../include/states.hpp"
 
 int main() {
     sf::RenderWindow window(sf::VideoMode({800, 600}), "ProjectWorld");
@@ -22,7 +23,8 @@ int main() {
         stateMachine.ProcessStateChanges();
 
         GameState* activeState = stateMachine.GetActiveState();
-        if (!activeState) break; // Exit if stack is empty
+        if (!activeState)
+            break;  // Exit if stack is empty
 
         while (const std::optional event = window.pollEvent()) {
             if (event->is<sf::Event::Closed>()) {

@@ -1,7 +1,7 @@
 #include <SFML/Graphics.hpp>
+#include <stdexcept>
 #include <string>
 #include <unordered_map>
-#include <stdexcept>
 
 #include "../include/resources.hpp"
 
