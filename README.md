@@ -14,6 +14,7 @@ This is the core gameplay, and new features will be added around this.
 - Basic HTTP-TCP-UDP Go server
 - State machine in C++
 - Resource manager
+- Basic menu with play button
 
 ## Requirements
 
