@@ -2,6 +2,8 @@
 
 Creating a game in C++ and Go.
 
+Learning better game dev principles.
+
 ## What's the game about
 
 You send troops, you receive troops. Troops from enemies cancel yours. If there are no enemy troops in the arena, you attack the HQ. Destroy the HQ to win.
