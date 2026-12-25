@@ -14,6 +14,8 @@ void PlayState::onExit() {}
 
 void PlayState::handleInput(const sf::Event& event) {}
 
-void PlayState::update(float dt) {}
+void PlayState::update(float dt) {
+    player.move({5.f * dt, 5.f * dt});
+}
 
 void PlayState::render() { context.window.draw(player); }
