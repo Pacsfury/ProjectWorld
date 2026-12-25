@@ -49,7 +49,9 @@ public:
 };
 ```
 
-Together, `ProcessStateChanges()` and the main loop call every function in the class when needed. Each function has a specific purpose:
+An important function is `ProcessStateChanges()`. This function is called every frame to apply any pending state transitions (adding, replacing, or removing states) before the main loop runs the active state.
+
+Then, the main game loop can call some functions:
 
 | Function | Purpose |
 | :--- | :--- |
