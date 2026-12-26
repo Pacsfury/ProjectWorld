@@ -17,6 +17,8 @@ This is the core gameplay, and new features will be added around this.
 - State machine in C++
 - Resource manager
 - Basic menu with play button
+- Matchmaking http requests (will change to TCP)
+- Small server dashboard at `127.0.0.1:9000`
 
 ## Requirements
 
